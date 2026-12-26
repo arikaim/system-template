@@ -40,7 +40,21 @@
                         }) 
                     }}                         
                 </td>
-              </tr>
+              </tr>          
+            {% elseif item.type == 'date' %}
+            <tr>
+                <td class="{{ theme.table.field.label }}">{{ item.label }}</td>
+                <td>
+                    {{ model[key]|dateFormat }}                  
+                </td>
+            </tr>
+             {% elseif item.type == 'time' %}
+            <tr>
+                <td class="{{ theme.table.field.label }}">{{ item.label }}</td>
+                <td>
+                    {{ model[key]|timeFormat }}                  
+                </td>
+            </tr>
             {% else %}
             <tr>
                 <td class="{{ theme.table.field.label }}">{{ item.label }}</td>
